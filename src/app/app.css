@@ -1,0 +1,13 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 20px;
+}
+
+app-cadastro-usuario,
+app-experiencia {
+  flex: 1;
+  max-width: 500px;
+}

@@ -1,0 +1,114 @@
+<h2>Cadastro de Usuário</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+  <div>
+    <label>Nome completo:</label>
+    <input type="text" formControlName="nomeCompleto">
+
+    @if (nomeCompleto?.invalid && nomeCompleto?.touched) {
+      @if (nomeCompleto?.errors?.['required']) {
+        <span>O nome completo é obrigatório.</span>
+      }
+
+      @if (nomeCompleto?.errors?.['minlength']) {
+        <span>O nome deve ter no mínimo 5 caracteres.</span>
+      }
+
+      @if (nomeCompleto?.errors?.['maxlength']) {
+        <span>O nome deve ter no máximo 100 caracteres.</span>
+      }
+    }
+  </div>
+
+  <div>
+    <label>CPF:</label>
+    <input type="text" formControlName="cpf" placeholder="000.000.000-00">
+
+    @if (cpf?.invalid && cpf?.touched) {
+      @if (cpf?.errors?.['required']) {
+        <span>O CPF é obrigatório.</span>
+      }
+
+      @if (cpf?.errors?.['cpfInvalido']) {
+        <span>O CPF deve estar no formato 000.000.000-00.</span>
+      }
+    }
+  </div>
+
+  <div>
+    <label>E-mail:</label>
+    <input type="email" formControlName="email">
+
+    @if (email?.invalid && email?.touched) {
+      @if (email?.errors?.['required']) {
+        <span>O e-mail é obrigatório.</span>
+      }
+
+      @if (email?.errors?.['email']) {
+        <span>Informe um e-mail válido.</span>
+      }
+    }
+  </div>
+
+  <div>
+    <label>Data de nascimento:</label>
+    <input type="date" formControlName="dataNascimento">
+
+    @if (dataNascimento?.invalid && dataNascimento?.touched) {
+      <span>A data de nascimento é obrigatória.</span>
+    }
+  </div>
+
+  <div>
+    <label>Senha:</label>
+    <input type="password" formControlName="senha">
+
+    @if (senha?.invalid && senha?.touched) {
+      @if (senha?.errors?.['required']) {
+        <span>A senha é obrigatória.</span>
+      }
+
+      @if (senha?.errors?.['minlength']) {
+        <span>A senha deve ter no mínimo 8 caracteres.</span>
+      }
+
+      @if (senha?.errors?.['senhaFraca']) {
+        <span>A senha deve conter pelo menos uma letra maiúscula e um número.</span>
+      }
+    }
+  </div>
+
+  <div>
+    <label>Confirmar senha:</label>
+    <input type="password" formControlName="confirmarSenha">
+
+    @if (confirmarSenha?.invalid && confirmarSenha?.touched) {
+      <span>A confirmação de senha é obrigatória.</span>
+    }
+
+    @if (form.errors?.['senhasDiferentes'] && confirmarSenha?.touched) {
+      <span>As senhas não coincidem.</span>
+    }
+  </div>
+
+  <div>
+    <label>Perfil:</label>
+    <select formControlName="perfil">
+      <option value="">Selecione</option>
+
+      @for (perfil of perfis; track perfil) {
+        <option [value]="perfil">{{ perfil }}</option>
+      }
+    </select>
+
+    @if (perfil?.invalid && perfil?.touched) {
+      <span>O perfil é obrigatório.</span>
+    }
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">
+    Cadastrar
+  </button>
+
+</form>

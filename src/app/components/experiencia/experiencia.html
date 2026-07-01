@@ -1,0 +1,78 @@
+<h2>Currículo - Experiências Profissionais</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+  <div>
+    <label>Empresa:</label>
+    <input type="text" formControlName="empresa">
+
+    @if (empresa?.invalid && empresa?.touched) {
+      <span>A empresa é obrigatória.</span>
+    }
+  </div>
+
+  <h3>Total de experiências: {{ experiencias.length }}</h3>
+
+  <div formArrayName="experiencias">
+
+    @for (experiencia of experiencias.controls; track $index) {
+      <div [formGroupName]="$index">
+
+        <h4>Experiência {{ $index + 1 }}</h4>
+
+        <div>
+          <label>Empresa:</label>
+          <input type="text" formControlName="empresa">
+
+          @if (experiencia.get('empresa')?.invalid && experiencia.get('empresa')?.touched) {
+            <span>A empresa da experiência é obrigatória.</span>
+          }
+        </div>
+
+        <div>
+          <label>Cargo:</label>
+          <input type="text" formControlName="cargo">
+
+          @if (experiencia.get('cargo')?.invalid && experiencia.get('cargo')?.touched) {
+            <span>O cargo é obrigatório.</span>
+          }
+        </div>
+
+        <div>
+          <label>Ano de início:</label>
+          <input type="number" formControlName="anoInicio">
+
+          @if (experiencia.get('anoInicio')?.invalid && experiencia.get('anoInicio')?.touched) {
+            @if (experiencia.get('anoInicio')?.errors?.['required']) {
+              <span>O ano de início é obrigatório.</span>
+            }
+
+            @if (experiencia.get('anoInicio')?.errors?.['min']) {
+              <span>O ano de início deve ser no mínimo 1990.</span>
+            }
+          }
+        </div>
+
+        <div>
+          <label>Ano de fim:</label>
+          <input type="number" formControlName="anoFim">
+        </div>
+
+        <button type="button" (click)="removerExperiencia($index)">
+          Remover
+        </button>
+
+      </div>
+    }
+
+  </div>
+
+  <button type="button" (click)="adicionarExperiencia()">
+    Adicionar experiência
+  </button>
+
+  <button type="submit" [disabled]="form.invalid">
+    Enviar currículo
+  </button>
+
+</form>
