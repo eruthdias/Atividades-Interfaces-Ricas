@@ -1,0 +1,34 @@
+<h2>Painel de Tarefas - Angular Conf 2026</h2>
+
+<form [formGroup]="tarefaForm" (ngSubmit)="salvarTarefa()">
+
+  <div>
+    <label for="titulo">Nova tarefa:</label>
+
+    <input
+      id="titulo"
+      type="text"
+      formControlName="titulo"
+      placeholder="Ex: Confirmar buffet"
+    >
+
+    @if (titulo?.invalid && titulo?.touched) {
+      @if (titulo?.errors?.['required']) {
+        <span>A tarefa não pode ficar em branco.</span>
+      }
+    }
+  </div>
+
+  <button type="submit" [disabled]="tarefaForm.invalid">
+    Salvar tarefa
+  </button>
+
+</form>
+
+<h3>Lista de tarefas</h3>
+
+<ul>
+  @for (tarefa of tarefas; track tarefa) {
+    <li>{{ tarefa }}</li>
+  }
+</ul>
