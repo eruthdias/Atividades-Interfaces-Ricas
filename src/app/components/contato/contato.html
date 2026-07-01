@@ -1,0 +1,93 @@
+<form #formContato="ngForm" (ngSubmit)="enviar(formContato)">
+
+  <div>
+    <label>Nome:</label>
+    <input
+      type="text"
+      name="nome"
+      [(ngModel)]="contato.nome"
+      required
+      minlength="3"
+      #nome="ngModel"
+    />
+
+    @if (nome.invalid && nome.touched) {
+      <div>
+        @if (nome.errors?.['required']) {
+          <p>O nome é obrigatório.</p>
+        }
+
+        @if (nome.errors?.['minlength']) {
+          <p>O nome deve ter no mínimo 3 caracteres.</p>
+        }
+      </div>
+    }
+  </div>
+
+  <div>
+    <label>E-mail:</label>
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="contato.email"
+      required
+      email
+      #email="ngModel"
+    />
+
+    @if (email.invalid && email.touched) {
+      <div>
+        @if (email.errors?.['required']) {
+          <p>O e-mail é obrigatório.</p>
+        }
+
+        @if (email.errors?.['email']) {
+          <p>Digite um e-mail válido.</p>
+        }
+      </div>
+    }
+  </div>
+
+  <div>
+    <label>Assunto:</label>
+    <input
+      type="text"
+      name="assunto"
+      [(ngModel)]="contato.assunto"
+      required
+      #assunto="ngModel"
+    />
+
+    @if (assunto.invalid && assunto.touched) {
+      <p>O assunto é obrigatório.</p>
+    }
+  </div>
+
+  <div>
+    <label>Mensagem:</label>
+    <textarea
+      name="mensagem"
+      [(ngModel)]="contato.mensagem"
+      required
+      minlength="20"
+      #mensagem="ngModel"
+    ></textarea>
+
+    @if (mensagem.invalid && mensagem.touched) {
+      <div>
+        @if (mensagem.errors?.['required']) {
+          <p>A mensagem é obrigatória.</p>
+        }
+
+        @if (mensagem.errors?.['minlength']) {
+          <p>A mensagem deve ter no mínimo 20 caracteres.</p>
+        }
+      </div>
+    }
+  </div>
+
+  <button type="submit" [disabled]="formContato.invalid">
+    Enviar
+  </button>
+
+</form>
