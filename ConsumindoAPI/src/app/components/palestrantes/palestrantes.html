@@ -1,0 +1,32 @@
+<h2>Palestrantes Angular Conf 2026</h2>
+
+<label for="busca">Pesquisar por nome:</label>
+<input
+  id="busca"
+  type="text"
+  placeholder="Digite o nome do palestrante"
+  (input)="atualizarBusca($event)"
+>
+
+<p>Total: {{ palestrantes().length }}</p>
+
+<div class="lista">
+  @for (palestrante of palestrantes(); track palestrante.id) {
+    <div class="card">
+      <img [src]="palestrante.foto" [alt]="palestrante.nome">
+
+      <h3>{{ palestrante.nome }}</h3>
+
+      <p><strong>Cargo:</strong> {{ palestrante.cargo }}</p>
+      <p><strong>Empresa:</strong> {{ palestrante.empresa }}</p>
+      <p><strong>Tema:</strong> {{ palestrante.temaPalestra }}</p>
+      <p><strong>Trilha:</strong> {{ palestrante.trilha }}</p>
+      <p><strong>Nível:</strong> {{ palestrante.nivel }}</p>
+      <p><strong>Dia:</strong> {{ palestrante.dia }}</p>
+      <p><strong>Horário:</strong> {{ palestrante.horario }}</p>
+      <p>{{ palestrante.bio }}</p>
+    </div>
+  } @empty {
+    <p>Nenhum palestrante encontrado.</p>
+  }
+</div>
