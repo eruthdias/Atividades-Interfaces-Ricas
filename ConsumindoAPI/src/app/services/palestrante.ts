@@ -1,6 +1,6 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { catchError, of, tap } from 'rxjs';
+import { catchError, map, of, tap } from 'rxjs';
 import { Palestrante } from '../models/palestrantes';
 
 @Injectable({
@@ -11,22 +11,20 @@ export class PalestranteService {
 
   private apiUrl = 'http://localhost:3001/api/palestrantes';
 
-  buscarPalestrantes(termo: string = '') {
-    let params = new HttpParams();
-
-    if (termo.trim()) {
-      params = params
-        .set('campo', 'nome')
-        .set('valor', termo.trim());
-    }
-
-    return this.http.get<Palestrante[]>(this.apiUrl, { params }).pipe(
+  buscarPalestrantes() {
+    return this.http.get<Palestrante[]>(this.apiUrl).pipe(
       tap((palestrantes) => {
-        console.log('Quantidade recebida:', palestrantes.length);
+        console.log('Quantidade recebida da API:', palestrantes.length);
+      }),
+
+      map((palestrantes) => {
+        return palestrantes.filter(
+          (palestrante) => palestrante.empresa === 'Nubank'
+        );
       }),
 
       catchError((erro) => {
-        console.error('Erro na busca:', erro);
+        console.error('Erro ao buscar palestrantes:', erro);
         return of([]);
       })
     );
